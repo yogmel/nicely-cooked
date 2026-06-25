@@ -113,7 +113,7 @@ The testable heart. No React, no Hono, no ORM. Pure functions get exhaustive uni
 - [x] Component (RTL): recipe form (validation, ingredient rows), list, detail, scaler toggle.
 - [x] a11y baseline: semantic markup, keyboard operability, focus management in dialogs; `axe` checks in component tests.
 - [x] **GitHub Actions CI**: `bun install` → `lint` (Biome) → `typecheck` → `test`. Gate PRs on green.
-- [ ] (Optional) Playwright smoke test for the create→view→scale flow.
+- [x] (Optional) Playwright smoke test for the create→view→scale flow.
 
 ---
 
