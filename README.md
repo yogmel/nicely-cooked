@@ -46,6 +46,27 @@ bun run dev      # start web (Vite) + api (Hono, hot reload) together
 
 Copy `apps/api/.env.example` to `apps/api/.env` and fill in values when you need the database.
 
+### Local PostgreSQL setup
+
+1. Install PostgreSQL (macOS: `brew install postgresql@16 && brew services start postgresql@16`).
+2. Create the database:
+   ```bash
+   createdb nicely_cooked
+   ```
+3. Copy the env file and set your connection string:
+   ```bash
+   cp apps/api/.env.example apps/api/.env
+   # Edit DATABASE_URL if your Postgres user/port differs from the default
+   ```
+4. Generate and apply the initial migration:
+   ```bash
+   cd apps/api
+   bun run db:generate   # creates drizzle/ migration files
+   bun run db:migrate    # applies them to the database
+   ```
+
+The API falls back to an in-memory repository when `DATABASE_URL` is not set, so you can run and test everything without Postgres.
+
 ## Scripts (run from the repo root)
 
 | Command             | Description                                          |

@@ -1,3 +1,6 @@
 export * from './result.ts'
 export * from './scaling.ts'
 export * from './schemas/recipe.ts'
+export * from './units.ts'
+export * from './errors.ts'
+export * from './convert.ts'
