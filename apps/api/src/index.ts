@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 import { InMemoryRecipeRepository } from './repositories/recipe.memory.ts'
+import { createPhotoRoutes } from './routes/photos.ts'
 import { createRecipeRoutes } from './routes/recipes.ts'
 
 const app = new Hono()
@@ -13,6 +14,7 @@ app.get('/health', (c) => c.json({ status: 'ok' }))
 
 const repo = new InMemoryRecipeRepository()
 app.route('/recipes', createRecipeRoutes(repo))
+app.route('/recipes', createPhotoRoutes(repo))
 
 app.onError((err, c) => {
   console.error(err)

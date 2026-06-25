@@ -47,9 +47,19 @@ export const steps = pgTable('steps', {
   sortOrder: integer('sort_order').notNull().default(0),
 })
 
+export const recipePhotos = pgTable('recipe_photos', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  recipeId: uuid('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
+  filename: text('filename').notNull(),
+  mimeType: text('mime_type').notNull(),
+  storagePath: text('storage_path').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+})
+
 export const recipesRelations = relations(recipes, ({ many }) => ({
   ingredients: many(ingredients),
   steps: many(steps),
+  photos: many(recipePhotos),
 }))
 
 export const ingredientsRelations = relations(ingredients, ({ one }) => ({
@@ -58,4 +68,8 @@ export const ingredientsRelations = relations(ingredients, ({ one }) => ({
 
 export const stepsRelations = relations(steps, ({ one }) => ({
   recipe: one(recipes, { fields: [steps.recipeId], references: [recipes.id] }),
+}))
+
+export const recipePhotosRelations = relations(recipePhotos, ({ one }) => ({
+  recipe: one(recipes, { fields: [recipePhotos.recipeId], references: [recipes.id] }),
 }))
